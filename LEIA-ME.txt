@@ -1,0 +1,36 @@
+SHARRK TRAINING — PACOTE CORRIGIDO
+================================
+
+LOGO CORRIGIDA EM TODOS OS PONTOS
+- Cabeçalho principal e menu lateral usam logo-sharrk.png.
+- Ícones PWA 192x192 e 512x512 regenerados a partir da mesma identidade visual.
+- Favicon e Apple touch icon adicionados.
+- Manifest atualizado para instalação como aplicativo.
+- Cache do service worker atualizado para v5, removendo caches antigos na ativação.
+
+RECURSOS
+- Musculação, sessão extra, histórico e evolução.
+- Cárdio: corrida, caminhada, ciclismo e bicicleta ergométrica.
+- GPS com rota, distância, duração, ritmo/velocidade e mapa escuro/satélite.
+- Detector corporal com câmera, esqueleto e exercícios compatíveis.
+- PWA com manifest, service worker e ícones.
+
+PUBLICAÇÃO E INSTALAÇÃO NO ANDROID
+1. Extraia o ZIP. Envie TODOS os arquivos da pasta para a raiz do repositório GitHub.
+2. No GitHub, abra Settings > Pages e publique a branch main na pasta /(root).
+3. Aguarde o endereço HTTPS ficar disponível. Abra esse endereço no Chrome do Android.
+4. Abra o menu ⋮ do Chrome e escolha “Instalar app” ou “Adicionar à tela inicial”.
+5. Se já havia instalado a versão anterior, desinstale o atalho antigo, abra o site, recarregue e instale novamente.
+
+IMPORTANTE
+- Um ZIP não instala diretamente no Android. O app precisa estar publicado em HTTPS para instalação como PWA.
+- GPS e câmera exigem HTTPS e permissão. Mantenha a tela ativa durante o GPS.
+- Mapas, Leaflet e o detector dependem de internet para carregar bibliotecas/modelos.
+- Faça backup dos dados no app antigo antes de migrar. O armazenamento local de um novo endereço é separado.
+
+VALIDAÇÃO REALIZADA
+- Integridade do ZIP verificada.
+- Sintaxe JavaScript inline e service worker verificada.
+- Manifest JSON validado.
+- Dimensões dos ícones verificadas.
+- Não foi realizado teste funcional em aparelho Android físico.

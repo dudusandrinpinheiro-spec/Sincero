@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#09090d">
+<meta name="description" content="SHARRK TRAINING — musculação, cardio, GPS e evolução.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<title>SHARRK TRAINING</title>
+<link rel="preconnect" href="https://unpkg.com">
+<link rel="preconnect" href="https://tile.openstreetmap.org">
+<link rel="preconnect" href="https://server.arcgisonline.com">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{--bg:#09090d;--panel:#121218;--panel2:#191922;--line:#292934;--text:#f4f2f8;--muted:#92909e;--purple:#9564dc;--purple2:#b18af0;--green:#72c64b;--red:#e16d75;--radius:22px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -10%,#241634 0,transparent 34%),var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;color:var(--text);background:var(--purple);border-radius:14px;padding:13px 16px;font-weight:750;letter-spacing:.02em}button:disabled{opacity:.35;cursor:not-allowed}.secondary{background:#24232d;border:1px solid #363440}.ghost{background:transparent;border:1px solid var(--line)}.danger{background:#57252d}.success{background:#23452b;color:#b8f09e}.tiny{font-size:11px;color:var(--muted)}.muted{color:var(--muted)}.hidden{display:none!important}
+header{position:sticky;top:0;z-index:30;background:#09090deF;backdrop-filter:blur(18px);border-bottom:1px solid #ffffff0c;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;align-items:center;gap:12px}
+.iconbtn svg{width:21px;height:21px;display:block}.iconbtn{width:44px;height:44px;padding:0;background:#17151e;border:1px solid var(--line);display:grid;place-items:center;font-size:22px;border-radius:15px}
+.fin{color:var(--purple2)}.finMark{width:25px;height:25px;display:block}.navIcon{width:19px;height:19px;display:inline-block;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;margin-right:10px}.navlist button{display:flex;align-items:center;min-height:48px}.navlist button span{display:none}.typeIcon{display:flex;align-items:center;justify-content:center;width:32px;height:32px;color:var(--purple2)}.typeIcon svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.brand{display:flex;align-items:center;gap:10px;min-width:0}.fin{width:35px;height:35px;border-radius:12px;background:linear-gradient(145deg,#22172e,#101014);border:1px solid #67458b;display:grid;place-items:center;color:var(--purple2);font-size:20px}.brand strong{font-size:13px;letter-spacing:.17em}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.14em}
+.headerRight{margin-left:auto;font-size:11px;color:var(--muted);text-align:right}
+main{max-width:760px;margin:auto;padding:18px 15px 36px}
+h1{font-size:29px;line-height:1.1;margin:5px 0 7px;letter-spacing:-.04em}h2{font-size:21px;margin:0 0 8px;letter-spacing:-.025em}h3{font-size:15px;margin:0 0 8px}p{margin:6px 0}.eyebrow{color:var(--purple2);font-size:10px;letter-spacing:.18em;font-weight:800;text-transform:uppercase}
+.card{background:linear-gradient(145deg,#17171f,#111117);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:12px 0;box-shadow:0 12px 30px #0002}
+.hero{padding:22px;background:linear-gradient(135deg,#21172d,#13121a 62%,#102016);border-color:#47315d}
+.row{display:flex;align-items:center;gap:10px}.between{justify-content:space-between}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.metric{background:#0d0d13;border:1px solid #292833;border-radius:16px;padding:13px}.metric b{display:block;font-size:24px;letter-spacing:-.04em}.metric span{font-size:10px;color:var(--muted);letter-spacing:.12em}
+.progress{height:7px;background:#292832;border-radius:99px;overflow:hidden}.progress>i{display:block;height:100%;background:linear-gradient(90deg,var(--purple),var(--green));border-radius:99px;width:0}
+.navDrawer{position:fixed;z-index:60;inset:0 auto 0 0;width:min(310px,86vw);background:#111117;border-right:1px solid var(--line);padding:calc(20px + env(safe-area-inset-top)) 16px 25px;transform:translateX(-105%);transition:.24s;box-shadow:20px 0 60px #0008}.navDrawer.open{transform:translateX(0)}.backdrop{position:fixed;z-index:55;inset:0;background:#0009;opacity:0;pointer-events:none;transition:.2s}.backdrop.show{opacity:1;pointer-events:auto}.navlist{display:grid;gap:7px;margin-top:26px}.navlist button{background:transparent;text-align:left;border:1px solid transparent;color:#c9c6d1}.navlist button.active{background:#292033;border-color:#50376c;color:#fff}.navlist button span{display:inline-block;width:28px;color:var(--purple2)}
+.sectionHead{display:flex;align-items:center;justify-content:space-between;margin:18px 2px 8px}.day{padding:14px;border:1px solid var(--line);border-radius:18px;background:#14141b;margin:9px 0}.day.done{border-color:#315c38;background:#111b14}.day.active{border-color:#67468d;background:#1a1422}.dayTop{display:flex;align-items:center;gap:10px}.dayCode{font-size:10px;letter-spacing:.1em;padding:7px 9px;border-radius:10px;background:#25232e;color:var(--purple2)}.day h3{margin:0}.day small{color:var(--muted)}.dayBottom{display:flex;align-items:center;gap:10px;margin-top:12px}.dayBottom .progress{flex:1}.dayBottom button{padding:9px 12px;font-size:11px}
+.exercise{border:1px solid var(--line);background:#111118;border-radius:18px;padding:14px;margin:10px 0}.exerciseTitle{display:flex;justify-content:space-between;gap:10px}.set{display:grid;grid-template-columns:30px 1fr 1fr 42px;gap:8px;align-items:end;border-top:1px solid #292833;padding:11px 0 2px;margin-top:9px}.setnum{align-self:center;color:var(--muted);font-size:12px}.field label{display:block;font-size:10px;color:var(--muted);margin-bottom:5px}.field input,.field select,input,select,textarea{background:#0b0b11;border:1px solid #33323d;color:var(--text);border-radius:11px;padding:10px;min-width:0;width:100%}.field input{padding:9px}.roundcheck{width:34px;height:34px;border:2px solid #5d5968;border-radius:50%;background:transparent;padding:0;display:grid;place-items:center;font-size:16px}.roundcheck.checked{background:var(--green);border-color:var(--green);color:#091108}
+.pill{border:1px solid #49365f;background:#211a2c;color:#d4bafa;border-radius:99px;padding:5px 9px;font-size:10px}.activityType{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.typeBtn{background:#15151d;border:1px solid var(--line);padding:15px;text-align:left;border-radius:17px}.typeBtn.selected{border-color:var(--purple);background:#21192d;box-shadow:inset 0 0 0 1px #7952a6}.typeBtn b{display:block;margin-top:6px}.typeBtn small{color:var(--muted);font-size:10px}.typeIcon{font-size:23px}
+#map{height:330px;border-radius:18px;border:1px solid var(--line);overflow:hidden;background:#16161d;z-index:1}.maptools{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.maptools button{padding:9px 12px;font-size:11px}.maptools button.selected{background:#513578;border:1px solid #9d75cf}.leaflet-container{font:inherit}.leaflet-control-attribution{font-size:9px!important}.leaflet-control-zoom a{background:#17151e!important;color:white!important;border-color:#393440!important}
+.detectorStage{position:relative;background:#050508;border:1px solid #383044;border-radius:18px;overflow:hidden;aspect-ratio:3/4;max-height: min(68vh,620px);margin-top:12px}.detectorStage video,.detectorStage canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.detectorStage canvas{pointer-events:none}.detectorOverlay{position:absolute;left:10px;right:10px;top:10px;display:flex;justify-content:space-between;gap:8px;pointer-events:none}.detectorOverlay span{background:#09090dcc;border:1px solid #ffffff22;padding:7px 10px;border-radius:99px;font-size:10px}.detectorMetrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.detectorMetrics .metric{padding:10px}.detectorMetrics b{font-size:23px}.detectorMetrics span{font-size:9px}.detectorStatus{padding:11px 12px;border:1px solid var(--line);border-radius:13px;background:#0c0c12;font-size:12px}.detectorStatus.good{border-color:#345d3b;color:#a9e895}.detectorStatus.warn{border-color:#70512d;color:#f0ca8a}.detectorStatus.bad{border-color:#71343a;color:#f3a0a5}.detectorControls{display:grid;grid-template-columns:1fr 1fr;gap:8px}.detectorControls button{padding:12px}.bigtime{font-size:36px;font-weight:800;letter-spacing:-.05em}.statgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.statgrid .metric b{font-size:26px}.controls{display:grid;grid-template-columns:1fr 1fr;gap:9px}.controls button{padding:15px}.historyItem{padding:13px 0;border-bottom:1px solid var(--line)}.historyItem:last-child{border:0}.tag{font-size:10px;color:var(--green);letter-spacing:.1em}
+textarea{resize:vertical}.notice{background:#211a2b;border:1px solid #49365f;color:#d7c7e9;padding:12px;border-radius:14px;font-size:12px}
+footer{text-align:center;color:#686674;font-size:10px;padding:15px}
+@media(min-width:650px){.activityType{grid-template-columns:repeat(4,1fr)}#map{height:430px}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+.brandLogo{display:block;width:112px;height:46px;object-fit:contain;object-position:center;background:#050506;border-radius:8px;flex:0 0 auto}.headerBrand{min-width:0}.drawerLogo{width:104px;height:44px}.navDrawer .brand{gap:12px}
+@media(max-width:390px){.brandLogo{width:96px;height:42px}.drawerLogo{width:92px;height:40px}}
+</style>
+</head>
+<body>
+<div class="backdrop" id="backdrop"></div>
+<aside class="navDrawer" id="drawer">
+ <div class="row between"><div class="brand"><img class="brandLogo drawerLogo" src="./logo-sharrk.png" alt="SHARRK Training"><div><strong>SHARRK TRAINING</strong><small>PAINEL DE CONTROLE</small></div></div><button class="iconbtn" id="closeDrawer" aria-label="Fechar menu">×</button></div>
+ <nav class="navlist">
+  <button data-page="home" class="active"><svg class="navIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg>Início</button>
+  <button data-page="train"><svg class="navIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h3v6H4zM17 9h3v6h-3zM7 11h10M7 13h10"/></svg>Musculação</button>
+  <button data-page="cardio"><svg class="navIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13h4l2-6 4 11 2-6h6"/></svg>Cárdio</button>
+  <button data-page="detector"><svg class="navIcon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2"/><path d="M12 7v6m0-3-5 3m5-3 5 3m-5 0-4 8m4-8 4 8"/></svg>Detector corporal</button>
+  <button data-page="extra"><svg class="navIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>Sessão Extra</button>
+  <button data-page="history"><svg class="navIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v15H4zM8 9h8M8 13h8M8 17h5"/></svg>Histórico</button>
+  <button data-page="progress"><svg class="navIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18 10 12l4 3 6-9M14 6h6v6"/></svg>Evolução</button>
+  <button data-page="settings"><svg class="navIcon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19 13.5a7 7 0 0 0 0-3l2-1.5-2-3.5-2.4 1a7 7 0 0 0-2.6-1.5L13.5 3h-4L9 5.5a7 7 0 0 0-2.6 1.5L4 6 2 9.5 4 11a7 7 0 0 0 0 3l-2 1.5L4 19l2.4-1a7 7 0 0 0 2.6 1.5l.5 2.5h4l.5-2.5a7 7 0 0 0 2.6-1.5l2.4 1 2-3.5Z"/></svg>Configurações</button>
+ </nav>
+ <p class="tiny" style="position:absolute;bottom:18px">SHARRK · BUILT TO EVOLVE</p>
+</aside>
+<header>
+ <button class="iconbtn" id="menu" aria-label="Abrir menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h11M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+ <div class="brand headerBrand"><img class="brandLogo" src="./logo-sharrk.png" alt="SHARRK Training"></div>
+ <div class="headerRight" id="headerDate"></div>
+</header>
+<main>
+<section id="page-home">
+ <div class="hero card">
+  <div class="eyebrow">SISTEMA DE TREINAMENTO</div><h1>Construa sua<br><span style="color:var(--purple2)">evolução.</span></h1>
+  <p class="muted">Consistência antes de intensidade.</p>
+  <div class="grid" style="margin-top:18px">
+   <div class="metric"><span>TREINOS NA SEMANA</span><b id="homeCount">0/5</b></div>
+   <div class="metric"><span>SÉRIES CONCLUÍDAS</span><b id="homeSets">0</b></div>
+  </div>
+  <div class="row between" style="margin:14px 0 6px"><small class="muted">META SEMANAL</small><small id="homePct">0%</small></div><div class="progress"><i id="homeBar"></i></div>
+ </div>
+ <div class="sectionHead"><h2>Seu plano</h2><span class="pill" id="weekRange"></span></div>
+ <div id="dayList"></div>
+ <div class="card"><div class="row between"><div><div class="eyebrow">RETOMADA</div><h3 id="resumeTitle">Nenhum treino em andamento</h3><small class="muted" id="resumeInfo">Escolha um dia para começar.</small></div><button id="resumeBtn" class="secondary" disabled>Continuar</button></div></div>
+</section>
+
+<section id="page-train" class="hidden">
+ <div class="eyebrow">MUSCULAÇÃO</div><h1>Treino do dia</h1><p class="muted">Registre somente as séries que realmente executou.</p><button class="secondary" data-goto="detector" style="width:100%;margin:10px 0"><svg class="navIcon" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M12 7v6m0-3-5 3m5-3 5 3m-5 0-4 8m4-8 4 8"/></svg>Abrir detector corporal</button>
+ <div class="card" id="trainPicker"><label class="tiny">SELECIONE O TREINO</label><select id="daySelect"></select><button id="openTrain" style="width:100%;margin-top:10px">Abrir treino</button></div>
+ <div id="workoutActive" class="hidden">
+  <div class="card"><div class="row between"><div><div class="eyebrow" id="activeDay">TREINO</div><h2 id="activeTitle"></h2><small class="muted" id="activeDate"></small></div><span class="pill" id="activePct">0%</span></div><div class="progress" style="margin:12px 0"><i id="activeBar"></i></div><div class="controls"><button class="secondary" id="pauseTrain">Pausar</button><button class="success" id="finishTrain">Finalizar treino</button></div></div>
+  <div id="exerciseArea"></div>
+ </div>
+</section>
+
+<section id="page-cardio" class="hidden">
+ <div class="eyebrow">ATIVIDADES AERÓBICAS</div><h1>Movimente-se.</h1><p class="muted">Registre seu percurso ou uma atividade interna.</p>
+ <div class="card">
+  <h3>Escolha a atividade</h3>
+  <div class="activityType" id="activityTypes">
+   <button class="typeBtn selected" data-type="Corrida"><span class="typeIcon"><svg viewBox="0 0 32 32"><circle cx="20" cy="5" r="2.5"/><path d="m17 10-5 5 5 3 3-5 4 4m-12-2-3 7m8-4-2 9m5-10 6 8M8 22h-4"/></svg></span><b>Corrida</b><small>GPS</small></button>
+   <button class="typeBtn" data-type="Caminhada"><span class="typeIcon"><svg viewBox="0 0 32 32"><circle cx="18" cy="5" r="2.5"/><path d="m16 9-4 7 5 3 2-6 5 4m-12-1-5 7m10-4-2 9m5-9 6 8"/></svg></span><b>Caminhada</b><small>GPS</small></button>
+   <button class="typeBtn" data-type="Ciclismo"><span class="typeIcon"><svg viewBox="0 0 32 32"><circle cx="7" cy="22" r="5"/><circle cx="25" cy="22" r="5"/><path d="m7 22 7-10 5 10H7l5-10h6m1 0h4m-4 0-2-3"/></svg></span><b>Ciclismo</b><small>GPS</small></button>
+   <button class="typeBtn" data-type="Bicicleta ergométrica"><span class="typeIcon"><svg viewBox="0 0 32 32"><circle cx="7" cy="24" r="3"/><circle cx="25" cy="24" r="3"/><path d="M7 24 11 9h10l4 15M11 9h9M14 9V6h5"/></svg></span><b>Bike interna</b><small>Manual</small></button>
+  </div>
+  <div class="row between" style="margin-top:15px"><label class="tiny">MODO DE REGISTRO</label><span class="pill" id="gpsModeLabel">GPS</span></div>
+  <div class="row" style="margin-top:7px"><button class="secondary" id="modeGps" style="flex:1">GPS</button><button class="secondary" id="modeManual" style="flex:1">Manual</button></div>
+ </div>
+ <div class="card" id="mapCard">
+  <div class="row between"><h3>Trajeto GPS</h3><span class="pill" id="gpsStatus">Aguardando</span></div>
+  <div class="maptools"><button class="selected" id="mapDark">Mapa escuro</button><button id="mapSat">Satélite</button><button class="ghost" id="centerMap">Centralizar</button></div>
+  <div id="map"></div>
+  <p class="tiny" style="margin-top:9px">O GPS exige HTTPS e permissão de localização. Mantenha a tela ativa durante o registro para maior confiabilidade.</p>
+ </div>
+ <div class="card">
+  <div class="statgrid">
+   <div class="metric"><span>DISTÂNCIA</span><b id="cDistance">0,00</b><small class="muted">km</small></div>
+   <div class="metric"><span>DURAÇÃO</span><b id="cDuration">00:00</b><small class="muted">hh:mm:ss</small></div>
+   <div class="metric"><span>RITMO MÉDIO</span><b id="cPace">--:--</b><small class="muted">min/km</small></div>
+   <div class="metric"><span>VELOCIDADE</span><b id="cSpeed">0,0</b><small class="muted">km/h</small></div>
+  </div>
+  <div id="manualDistanceWrap" class="hidden" style="margin-top:12px"><label class="tiny">DISTÂNCIA (KM)</label><input id="manualDistance" type="number" min="0" step=".01" placeholder="Ex.: 5,00"></div>
+  <div class="controls" style="margin-top:14px"><button id="startCardio">Iniciar atividade</button><button class="secondary" id="pauseCardio" disabled>Pausar</button><button class="success" id="finishCardio" disabled style="grid-column:1/-1">Finalizar e salvar</button></div>
+ </div>
+ <div class="card"><div class="row between"><h3>Últimas atividades</h3><button class="ghost" data-goto="history">Ver histórico</button></div><div id="recentCardio" class="muted tiny">Nenhuma atividade registrada.</div></div>
+</section>
+
+<section id="page-detector" class="hidden">
+ <div class="eyebrow">ANÁLISE DE MOVIMENTO</div><h1>Detector corporal</h1><p class="muted">Esqueleto em tempo real, contagem de repetições e orientação de postura. O processamento acontece no navegador.</p>
+ <div class="card">
+  <label class="tiny" for="detExercise">EXERCÍCIO</label>
+  <select id="detExercise" style="margin:6px 0 10px"><option value="squat">Agachamento</option><option value="pushup">Flexão de braço</option><option value="situp">Abdominal</option><option value="plank">Prancha</option><option value="lunge">Afundo</option></select>
+  <div class="row between"><span class="pill" id="detModelState">MODELO NÃO INICIADO</span><span class="tiny" id="detFps">-- FPS</span></div>
+  <div class="detectorStage"><video id="detVideo" playsinline muted></video><canvas id="detCanvas"></canvas><div class="detectorOverlay"><span id="detPoseState">AGUARDANDO CÂMERA</span><span id="detRepBadge">0 REP.</span></div></div>
+  <div class="detectorStatus warn" id="detFeedback" style="margin-top:10px">Posicione o celular de forma estável e mantenha o corpo visível no enquadramento.</div>
+  <div class="detectorMetrics" style="margin-top:10px"><div class="metric"><span>REPETIÇÕES</span><b id="detCount">0</b></div><div class="metric"><span>TEMPO</span><b id="detTimer">00:00</b></div><div class="metric"><span>ÂNGULO</span><b id="detAngle">--°</b></div></div>
+  <div class="detectorControls" style="margin-top:12px"><button id="detStart">Ligar câmera</button><button class="secondary" id="detReset">Zerar contagem</button><button class="secondary" id="detFlip">Trocar câmera</button><button class="danger" id="detStop" disabled>Desligar</button></div>
+  <div class="row between" style="margin-top:12px"><label class="tiny" for="detSensitivity">SENSIBILIDADE</label><b class="tiny" id="detSensitivityValue">Padrão</b></div><input id="detSensitivity" type="range" min="1" max="3" value="2" style="width:100%">
+ </div>
+ <div class="card"><h3>Como posicionar o celular</h3><p class="muted tiny" id="detInstructions">Agachamento: deixe o celular na altura do quadril, de lado, mostrando cabeça, quadril, joelhos e pés.</p><div class="notice">O esqueleto é uma estimativa visual, não uma avaliação médica. Faça movimentos controlados, sem forçar amplitude. Se a câmera perder articulações, a contagem pausa até recuperar o corpo.</div></div>
+ <div class="card"><div class="row between"><h3>Última sessão</h3><button class="ghost" id="detSave">Salvar registro</button></div><p class="muted tiny" id="detLastSession">Nenhuma sessão salva.</p></div>
+</section>
+
+<section id="page-extra" class="hidden">
+ <div class="eyebrow">TREINO AVULSO</div><h1>Sessão Extra</h1><p class="muted">Registros independentes do plano semanal.</p>
+ <div class="card"><label class="tiny">EXERCÍCIO</label><select id="extraExercise"><option>Flexão de braço</option><option>Agachamento</option><option>Abdominal</option><option>Prancha</option><option>Elevação de panturrilha</option></select><div class="grid" style="margin-top:10px"><div><label class="tiny">SÉRIES</label><input id="extraSets" type="number" min="1" max="20" value="3"></div><div><label class="tiny">REPETIÇÕES/SEG.</label><input id="extraReps" type="number" min="1" max="300" value="12"></div></div><button id="saveExtra" style="width:100%;margin-top:12px">Salvar sessão extra</button></div>
+ <div class="card"><h3>Histórico extra</h3><div id="extraHistory"></div></div>
+</section>
+
+<section id="page-history" class="hidden">
+ <div class="eyebrow">REGISTROS</div><h1>Histórico</h1>
+ <div class="card"><div class="row between"><h3>Atividades e treinos</h3><button class="secondary" id="exportData">Exportar backup</button></div><label class="tiny">IMPORTAR BACKUP JSON</label><input type="file" id="importData" accept=".json,application/json"><div id="historyList"></div></div>
+</section>
+
+<section id="page-progress" class="hidden">
+ <div class="eyebrow">SEUS DADOS</div><h1>Evolução</h1>
+ <div class="grid"><div class="metric"><span>TREINOS CONCLUÍDOS</span><b id="pWorkouts">0</b></div><div class="metric"><span>CÁRDIO REGISTRADO</span><b id="pCardio">0 km</b></div><div class="metric"><span>TEMPO DE CÁRDIO</span><b id="pTime">0 min</b></div><div class="metric"><span>SESSÕES EXTRAS</span><b id="pExtra">0</b></div></div>
+ <div class="card"><h3>Resumo</h3><p class="muted" id="progressSummary">Registre atividades para construir seu histórico.</p></div>
+</section>
+
+<section id="page-settings" class="hidden">
+ <div class="eyebrow">PREFERÊNCIAS</div><h1>Configurações</h1>
+ <div class="card"><h3>Equipamentos</h3><label class="tiny">HALTERES DISPONÍVEIS (KG)</label><input id="weights" value="2, 3, 4, 5"><button id="saveSettings" style="margin-top:10px">Salvar preferências</button></div>
+ <div class="card"><h3>Dados locais</h3><p class="muted tiny">Os dados ficam armazenados neste navegador e neste dispositivo. Exporte backups regularmente.</p><button class="danger" id="clearData">Apagar todos os dados</button></div>
+ <div class="card"><h3>Sobre o GPS</h3><p class="muted tiny">O registro contínuo pode ser interrompido se o Android suspender o navegador. Esta versão foi projetada para manter a tela ativa durante a atividade; gravação confiável em segundo plano exigiria um app Android nativo.</p></div>
+</section>
+<footer>SHARRK TRAINING · BUILT TO EVOLVE</footer>
+</main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='sharkTrainingFreshV1';
+const DAYS=[
+{id:'mon',name:'Segunda-feira',short:'SEG',title:'Costas e bíceps',ex:[['Remada curvada com halteres',2,12,15,2],['Remada unilateral',2,10,15,3],['Rosca direta',2,10,12,4]]},
+{id:'tue',name:'Terça-feira',short:'TER',title:'Ombros e tríceps',ex:[['Desenvolvimento com halteres',2,10,12,3],['Elevação lateral',2,10,15,2],['Extensão de tríceps',2,12,15,2]]},
+{id:'wed',name:'Quarta-feira',short:'QUA',title:'Pernas e abdômen',ex:[['Agachamento com halter',2,12,15,4],['Terra romeno',2,12,15,2],['Panturrilha em pé',2,15,20,0],['Prancha',2,20,30,0]]},
+{id:'thu',name:'Quinta-feira',short:'QUI',title:'Costas e ombros',ex:[['Remada com barra',2,10,15,8],['Crucifixo inverso',2,12,15,2],['Elevação lateral',2,12,15,2]]},
+{id:'fri',name:'Sexta-feira',short:'SEX',title:'Peito e braços',ex:[['Flexão inclinada',2,6,12,0],['Rosca martelo',2,10,12,4],['Coice de tríceps',2,12,15,2]]}
+];
+const fresh=()=>({sessions:[],active:null,cardio:[],cardioActive:null,extra:[],detector:[],settings:{weights:'2, 3, 4, 5'},mapLayer:'dark'});
+let data;try{data=JSON.parse(localStorage.getItem(KEY))||fresh()}catch{data=fresh()}data.detector=data.detector||[];
+function save(){localStorage.setItem(KEY,JSON.stringify(data))}
+function dateKey(d=new Date()){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function fmtDate(d){return new Date(d+'T12:00:00').toLocaleDateString('pt-BR',{day:'2-digit',month:'short'})}
+function fmtTime(s){s=Math.max(0,Math.floor(s));return [Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(x=>String(x).padStart(2,'0')).join(':')}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+let page='home',map=null,tiles={},routeLine=null,currentMarker=null,watchId=null,cardioTick=null,wakeLock=null;
+function nav(p){if(page==='detector'&&p!=='detector'&&detRunning)detStop();page=p;document.querySelectorAll('main section').forEach(s=>s.classList.toggle('hidden',s.id!=='page-'+p));document.querySelectorAll('.navlist button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));closeDrawer();if(p==='home')renderHome();if(p==='train')renderTrainPage();if(p==='cardio'){initMap();renderCardio()}if(p==='history')renderHistory();if(p==='progress')renderProgress();if(p==='extra')renderExtra()}
+function openDrawer(){$('drawer').classList.add('open');$('backdrop').classList.add('show')}
+function closeDrawer(){$('drawer').classList.remove('open');$('backdrop').classList.remove('show')}
+$('menu').onclick=openDrawer;$('closeDrawer').onclick=closeDrawer;$('backdrop').onclick=closeDrawer;
+document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>nav(b.dataset.page));
+document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>nav(b.dataset.goto));
+$('headerDate').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'short'}).toUpperCase();
+function weekStart(){let d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-(d.getDay()+6)%7);return d}
+function weekSessions(){let s=dateKey(weekStart()),e=new Date(weekStart());e.setDate(e.getDate()+7);return data.sessions.filter(x=>x.date>=s&&x.date<dateKey(e)&&x.finished)}
+function renderHome(){
+ let ws=weekSessions(),sets=ws.reduce((a,s)=>a+s.exercises.reduce((b,e)=>b+e.sets.filter(x=>x.done).length,0),0);
+ $('homeCount').textContent=ws.length+'/5';$('homeSets').textContent=sets;$('homePct').textContent=Math.round(ws.length/5*100)+'%';$('homeBar').style.width=Math.min(100,ws.length/5*100)+'%';
+ let start=weekStart(),end=new Date(start);end.setDate(end.getDate()+4);$('weekRange').textContent=fmtDate(dateKey(start))+' — '+fmtDate(dateKey(end));
+ $('dayList').innerHTML=DAYS.map(d=>{let s=data.sessions.find(x=>x.day===d.id&&x.date===dateKey()&&x.finished),a=data.active?.day===d.id&&data.active?.date===dateKey()?data.active:null;let count=a?a.exercises.reduce((n,e)=>n+e.sets.filter(x=>x.done).length,0):s?s.exercises.reduce((n,e)=>n+e.sets.filter(x=>x.done).length,0):0;let total=d.ex.reduce((n,e)=>n+e[1],0);let pct=s?100:Math.round(count/total*100);let cls=s?'done':a?'active':'';return `<article class="day ${cls}"><div class="dayTop"><span class="dayCode">${d.short}</span><div style="flex:1"><h3>${d.title}</h3><small>${d.ex.length} exercícios · ${total} séries</small></div><span class="pill">${s?'CONCLUÍDO':a?'EM ANDAMENTO':'PLANEJADO'}</span></div><div class="dayBottom"><div class="progress"><i style="width:${pct}%"></i></div><small>${pct}%</small><button class="${s?'secondary':''}" data-day="${d.id}">${s?'FEITO':a?'CONTINUAR':'COMEÇAR'}</button></div></article>`}).join('');
+ document.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>startWorkout(b.dataset.day));
+ $('resumeTitle').textContent=data.active?DAYS.find(x=>x.id===data.active.day)?.title||'Treino em andamento':'Nenhum treino em andamento';$('resumeInfo').textContent=data.active?'Treino iniciado em '+fmtDate(data.active.date):'Escolha um dia para começar.';$('resumeBtn').disabled=!data.active;$('resumeBtn').onclick=()=>nav('train');
+}
+function startWorkout(dayId){if(data.active&&data.active.day!==dayId){alert('Finalize ou pause o treino atual antes de iniciar outro.');return}let d=DAYS.find(x=>x.id===dayId);if(!data.active)data.active={id:Date.now(),day:dayId,date:dateKey(),started:Date.now(),exercises:d.ex.map(e=>({name:e[0],sets:Array.from({length:e[1]},()=>({load:e[4],reps:'',done:false}))}))};save();nav('train')}
+function renderTrainPage(){let active=!!data.active;$('trainPicker').classList.toggle('hidden',active);$('workoutActive').classList.toggle('hidden',!active);$('daySelect').innerHTML=DAYS.map(d=>`<option value="${d.id}">${d.name} · ${d.title}</option>`).join('');if(active)renderWorkout()}
+$('openTrain').onclick=()=>startWorkout($('daySelect').value);
+function renderWorkout(){let s=data.active;if(!s)return;let d=DAYS.find(x=>x.id===s.day),done=s.exercises.reduce((n,e)=>n+e.sets.filter(x=>x.done).length,0),total=s.exercises.reduce((n,e)=>n+e.sets.length,0),pct=Math.round(done/total*100);$('activeDay').textContent=d.name.toUpperCase();$('activeTitle').textContent=d.title;$('activeDate').textContent=fmtDate(s.date);$('activePct').textContent=pct+'%';$('activeBar').style.width=pct+'%';
+ $('exerciseArea').innerHTML=s.exercises.map((e,ei)=>`<article class="exercise"><div class="exerciseTitle"><div><h3>${esc(e.name)}</h3><small class="muted">${e.sets.length} séries planejadas</small></div><span class="pill">${e.sets.filter(x=>x.done).length}/${e.sets.length}</span></div>${e.sets.map((x,si)=>`<div class="set"><div class="setnum">${si+1}</div><div class="field"><label>CARGA (KG)</label><input type="number" min="0" step=".5" value="${x.load}" data-load="${ei},${si}"></div><div class="field"><label>${e.name==='Prancha'?'SEGUNDOS':'REPETIÇÕES'}</label><input type="number" min="0" value="${esc(x.reps)}" data-reps="${ei},${si}"></div><button class="roundcheck ${x.done?'checked':''}" data-check="${ei},${si}" aria-label="Marcar série">${x.done?'✓':''}</button></div>`).join('')}</article>`).join('');
+ document.querySelectorAll('[data-load]').forEach(i=>i.onchange=()=>{let [a,b]=i.dataset.load.split(',').map(Number);s.exercises[a].sets[b].load=Number(i.value);save()});
+ document.querySelectorAll('[data-reps]').forEach(i=>i.onchange=()=>{let [a,b]=i.dataset.reps.split(',').map(Number);s.exercises[a].sets[b].reps=i.value;save()});
+ document.querySelectorAll('[data-check]').forEach(b=>b.onclick=()=>{let [a,c]=b.dataset.check.split(',').map(Number);s.exercises[a].sets[c].done=!s.exercises[a].sets[c].done;save();renderWorkout()});
+}
+$('pauseTrain').onclick=()=>{data.active.paused=true;save();nav('home')};
+$('finishTrain').onclick=()=>{if(!data.active)return;let s=data.active;s.finished=true;s.ended=Date.now();data.sessions.push(s);data.active=null;save();alert('Treino salvo no histórico.');nav('home')};
+
+let selectedType='Corrida',mode='gps',cardioStart=0,elapsedBefore=0,lastPosition=null,distanceMeters=0,route=[],lastTick=0;
+document.querySelectorAll('[data-type]').forEach(b=>b.onclick=()=>{if(data.cardioActive)return;selectedType=b.dataset.type;document.querySelectorAll('[data-type]').forEach(x=>x.classList.toggle('selected',x===b));if(selectedType==='Bicicleta ergométrica')setMode('manual')});
+function setMode(m){if(data.cardioActive)return;mode=m;$('modeGps').classList.toggle('selected',m==='gps');$('modeManual').classList.toggle('selected',m==='manual');$('gpsModeLabel').textContent=m==='gps'?'GPS':'MANUAL';$('mapCard').classList.toggle('hidden',m==='manual');$('manualDistanceWrap').classList.toggle('hidden',m!=='manual')}
+$('modeGps').onclick=()=>setMode('gps');$('modeManual').onclick=()=>setMode('manual');
+function initMap(){if(map||!window.L)return;map=L.map('map',{zoomControl:true}).setView([-10.9472,-37.0731],13);tiles.dark=L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{attribution:'&copy; OpenStreetMap &copy; CARTO',subdomains:'abcd',maxZoom:20});tiles.sat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{attribution:'Tiles &copy; Esri',maxZoom:19});(data.mapLayer==='satellite'?tiles.sat:tiles.dark).addTo(map);routeLine=L.polyline([],{color:'#a879ee',weight:5,opacity:.95}).addTo(map);$('mapDark').classList.toggle('selected',data.mapLayer!=='satellite');$('mapSat').classList.toggle('selected',data.mapLayer==='satellite');setTimeout(()=>map.invalidateSize(),150)}
+function setLayer(layer){data.mapLayer=layer;save();if(!map)return;Object.values(tiles).forEach(t=>{if(map.hasLayer(t))map.removeLayer(t)});tiles[layer==='satellite'?'sat':'dark'].addTo(map);$('mapDark').classList.toggle('selected',layer==='dark');$('mapSat').classList.toggle('selected',layer==='satellite')}
+$('mapDark').onclick=()=>setLayer('dark');$('mapSat').onclick=()=>setLayer('satellite');$('centerMap').onclick=()=>{if(currentMarker&&map)map.setView(currentMarker.getLatLng(),17)};
+function haversine(a,b){let R=6371000,p=Math.PI/180,dlat=(b.lat-a.lat)*p,dlon=(b.lng-a.lng)*p,x=Math.sin(dlat/2)**2+Math.cos(a.lat*p)*Math.cos(b.lat*p)*Math.sin(dlon/2)**2;return 2*R*Math.asin(Math.sqrt(x))}
+function updateCardioMetrics(){let elapsed=elapsedBefore+(cardioStart?Math.floor((Date.now()-cardioStart)/1000):0),km=distanceMeters/1000;if(mode==='manual')km=Number($('manualDistance').value||0);$('cDistance').textContent=km.toFixed(2).replace('.',',');$('cDuration').textContent=fmtTime(elapsed);$('cPace').textContent=km>0?fmtTime(elapsed/km).slice(3):'--:--';$('cSpeed').textContent=elapsed>0?(km/(elapsed/3600)).toFixed(1).replace('.',','):'0,0'}
+function cardioPosition(pos){if(!data.cardioActive||mode!=='gps')return;let c={lat:pos.coords.latitude,lng:pos.coords.longitude,accuracy:pos.coords.accuracy,time:pos.timestamp};if(c.accuracy>45)return;if(lastPosition){let delta=haversine(lastPosition,c);let seconds=(c.time-lastPosition.time)/1000;if(delta<3||delta>Math.max(80,seconds*12))return;distanceMeters+=delta}lastPosition=c;route.push(c);if(map){routeLine.setLatLngs(route.map(p=>[p.lat,p.lng]));if(!currentMarker)currentMarker=L.circleMarker([c.lat,c.lng],{radius:7,color:'#72c64b',fillColor:'#72c64b',fillOpacity:1}).addTo(map);else currentMarker.setLatLng([c.lat,c.lng]);if(route.length===1)map.setView([c.lat,c.lng],16)}$('gpsStatus').textContent='Precisão ±'+Math.round(c.accuracy)+' m';saveActiveCardio();updateCardioMetrics()}
+function saveActiveCardio(){if(!data.cardioActive)return;data.cardioActive.route=route;data.cardioActive.distanceMeters=distanceMeters;data.cardioActive.elapsed=elapsedBefore+(cardioStart?Math.floor((Date.now()-cardioStart)/1000):0);save()}
+async function requestWakeLock(){try{if('wakeLock'in navigator)wakeLock=await navigator.wakeLock.request('screen')}catch(e){}}
+async function startCardio(){if(data.cardioActive){if(data.cardioActive.paused){resumeCardio()}return}if(mode==='gps'&&!navigator.geolocation){alert('Este navegador não oferece geolocalização.');return}if(mode==='gps'&&location.protocol!=='https:'&&location.hostname!=='localhost'){alert('O GPS exige que o SHARRK esteja publicado em HTTPS.');return}
+ data.cardioActive={id:Date.now(),type:selectedType,mode,date:dateKey(),started:new Date().toISOString(),route:[],distanceMeters:0,elapsed:0,paused:false};route=[];distanceMeters=0;elapsedBefore=0;lastPosition=null;save();cardioStart=Date.now();await requestWakeLock();if(mode==='gps'){watchId=navigator.geolocation.watchPosition(cardioPosition,e=>{$('gpsStatus').textContent=e.code===1?'Permissão negada':'Sinal GPS indisponível';}, {enableHighAccuracy:true,maximumAge:1000,timeout:15000});}cardioTick=setInterval(updateCardioMetrics,1000);$('startCardio').textContent='Atividade em andamento';$('pauseCardio').disabled=false;$('finishCardio').disabled=false;$('gpsStatus').textContent=mode==='gps'?'Buscando GPS':'Registro manual';}
+function pauseCardio(){if(!data.cardioActive||data.cardioActive.paused)return;elapsedBefore+=Math.floor((Date.now()-cardioStart)/1000);cardioStart=0;data.cardioActive.paused=true;data.cardioActive.elapsed=elapsedBefore;if(watchId!==null){navigator.geolocation.clearWatch(watchId);watchId=null}clearInterval(cardioTick);saveActiveCardio();$('pauseCardio').textContent='Retomar';$('gpsStatus').textContent='Pausado'}
+function resumeCardio(){if(!data.cardioActive)return;data.cardioActive.paused=false;cardioStart=Date.now();requestWakeLock();if(mode==='gps')watchId=navigator.geolocation.watchPosition(cardioPosition,e=>$('gpsStatus').textContent='Sinal GPS indisponível',{enableHighAccuracy:true,maximumAge:1000,timeout:15000});cardioTick=setInterval(updateCardioMetrics,1000);$('pauseCardio').textContent='Pausar';$('gpsStatus').textContent='GPS ativo';}
+function finishCardio(){if(!data.cardioActive)return;if(!data.cardioActive.paused){elapsedBefore+=Math.floor((Date.now()-cardioStart)/1000)}if(watchId!==null)navigator.geolocation.clearWatch(watchId);watchId=null;clearInterval(cardioTick);if(wakeLock){wakeLock.release().catch(()=>{});wakeLock=null}let a=data.cardioActive;a.elapsed=elapsedBefore;a.distanceMeters=mode==='manual'?Number($('manualDistance').value||0)*1000:distanceMeters;a.route=route;a.finished=new Date().toISOString();data.cardio.push(a);data.cardioActive=null;cardioStart=0;save();resetCardioUI();renderCardio();alert('Atividade salva no histórico.')}
+function resetCardioUI(){$('startCardio').textContent='Iniciar atividade';$('pauseCardio').textContent='Pausar';$('pauseCardio').disabled=true;$('finishCardio').disabled=true;$('gpsStatus').textContent='Aguardando';}
+$('startCardio').onclick=startCardio;$('pauseCardio').onclick=()=>data.cardioActive?.paused?resumeCardio():pauseCardio();$('finishCardio').onclick=finishCardio;
+function renderCardio(){if(data.cardioActive){selectedType=data.cardioActive.type;mode=data.cardioActive.mode;route=data.cardioActive.route||[];distanceMeters=data.cardioActive.distanceMeters||0;elapsedBefore=data.cardioActive.elapsed||0;document.querySelectorAll('[data-type]').forEach(b=>b.classList.toggle('selected',b.dataset.type===selectedType));setMode(mode);if(data.cardioActive.paused){$('startCardio').textContent='Retomar atividade';$('pauseCardio').disabled=false;$('finishCardio').disabled=false;$('pauseCardio').textContent='Retomar';}else{$('startCardio').textContent='Atividade em andamento';$('pauseCardio').disabled=false;$('finishCardio').disabled=false;}if(route.length&&map){routeLine.setLatLngs(route.map(p=>[p.lat,p.lng]));let p=route[route.length-1];map.setView([p.lat,p.lng],16)}updateCardioMetrics()}else{resetCardioUI();setMode(mode);updateCardioMetrics()}$('recentCardio').innerHTML=data.cardio.slice(-3).reverse().map(a=>`<div class="historyItem"><b>${esc(a.type)}</b> · ${(a.distanceMeters/1000).toFixed(2)} km <small class="muted">${fmtDate(a.date)} · ${fmtTime(a.elapsed)}</small></div>`).join('')||'Nenhuma atividade registrada.'}
+function renderHistory(){let all=[...data.sessions.map(s=>({kind:'Treino',title:DAYS.find(d=>d.id===s.day)?.title||'Musculação',date:s.date,sub:s.exercises.reduce((n,e)=>n+e.sets.filter(x=>x.done).length,0)+' séries concluídas'})),...data.cardio.map(a=>({kind:'Cárdio',title:a.type,date:a.date,sub:(a.distanceMeters/1000).toFixed(2)+' km · '+fmtTime(a.elapsed)})),...data.extra.map(a=>({kind:'Extra',title:a.name,date:a.date,sub:a.sets+' séries · '+a.reps+' rep./seg.'})),...(data.detector||[]).map(a=>({kind:'Detector',title:a.name,date:a.date,sub:a.count+' repetições · '+fmtTime(a.seconds)}))].sort((a,b)=>b.date.localeCompare(a.date));$('historyList').innerHTML=all.map(a=>`<div class="historyItem"><div class="row between"><b>${esc(a.title)}</b><span class="tag">${a.kind}</span></div><small class="muted">${fmtDate(a.date)} · ${esc(a.sub)}</small></div>`).join('')||'<p class="muted">Ainda não há registros.</p>'}
+function renderProgress(){let km=data.cardio.reduce((n,a)=>n+a.distanceMeters/1000,0),secs=data.cardio.reduce((n,a)=>n+a.elapsed,0);$('pWorkouts').textContent=data.sessions.length;$('pCardio').textContent=km.toFixed(1).replace('.',',')+' km';$('pTime').textContent=Math.round(secs/60)+' min';$('pExtra').textContent=data.extra.length;$('progressSummary').textContent=data.sessions.length||data.cardio.length?'Você registrou '+data.sessions.length+' treinos e '+data.cardio.length+' atividades de cárdio. Continue construindo consistência.':'Registre atividades para construir seu histórico.'}
+function renderExtra(){$('extraHistory').innerHTML=data.extra.slice().reverse().map(a=>`<div class="historyItem"><b>${esc(a.name)}</b><small class="muted">${fmtDate(a.date)} · ${a.sets} séries · ${a.reps} rep./seg.</small></div>`).join('')||'<p class="muted">Nenhuma sessão extra registrada.</p>'}
+$('saveExtra').onclick=()=>{data.extra.push({id:Date.now(),name:$('extraExercise').value,sets:Number($('extraSets').value),reps:Number($('extraReps').value),date:dateKey()});save();renderExtra()};
+$('exportData').onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='sharrk-backup-'+dateKey()+'.json';a.click();URL.revokeObjectURL(url)};
+$('importData').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(!Array.isArray(x.sessions)||!Array.isArray(x.cardio))throw Error();if(!confirm('Substituir os dados atuais pelo backup selecionado?'))return;data={...fresh(),...x};save();nav('home');alert('Backup importado.')}catch(err){alert('Arquivo inválido ou incompatível com esta versão.')}e.target.value=''};
+$('saveSettings').onclick=()=>{data.settings.weights=$('weights').value;save();alert('Preferências salvas.')};
+$('clearData').onclick=()=>{if(confirm('Apagar todos os dados deste SHARRK? Esta ação não pode ser desfeita. Exporte um backup antes.')){data=fresh();save();nav('home')}};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&data.cardioActive&&!data.cardioActive.paused){requestWakeLock()}});
+
+// Detector corporal SHARRK: MediaPipe Pose Landmarker + overlay próprio.
+let poseLandmarker=null,detStream=null,detRaf=0,detFacing='user',detRunning=false,detCount=0,detPhase='up',detLastRep=0,detStartAt=0,detElapsed=0,detTick=null,detLastVideoTime=-1,detFrameTimes=[],detLastAngle=null,detGoodSince=0,detPlankStarted=0,detLastFeedback='',detSensitivity=2;
+const DET_CONNECTIONS=[[11,12],[11,13],[13,15],[12,14],[14,16],[11,23],[12,24],[23,24],[23,25],[25,27],[27,29],[29,31],[24,26],[26,28],[28,30],[30,32],[15,17],[15,19],[15,21],[16,18],[16,20],[16,22]];
+const DET_CFG={squat:{label:'Agachamento',up:158,down:105,idx:[23,25,27],hint:'Fique de lado para a câmera. Enquadre cabeça, quadril, joelhos e pés; mantenha o corpo inteiro visível.'},pushup:{label:'Flexão',up:155,down:92,idx:[11,13,15],hint:'Fique de lado para a câmera, com ombro, cotovelo, punho, quadril e tornozelo visíveis.'},situp:{label:'Abdominal',up:150,down:105,idx:[11,23,25],hint:'Fique de lado para a câmera. Deixe ombro, quadril e joelho visíveis durante todo o movimento.'},plank:{label:'Prancha',up:180,down:155,idx:[11,23,27],hint:'Fique de lado para a câmera, alinhando ombro, quadril e tornozelo. O cronômetro só avança com alinhamento detectado.'},lunge:{label:'Afundo',up:155,down:100,idx:[23,25,27],hint:'Fique de lado ou em diagonal leve, com quadril, joelhos e tornozelos visíveis.'}};
+function detAngle(a,b,c){if(!a||!b||!c)return null;let v1=[a.x-b.x,a.y-b.y],v2=[c.x-b.x,c.y-b.y],dot=v1[0]*v2[0]+v1[1]*v2[1],m=Math.hypot(...v1)*Math.hypot(...v2);if(!m)return null;return Math.acos(Math.max(-1,Math.min(1,dot/m)))*180/Math.PI}
+function detVisible(lm,ids){return ids.every(i=>lm[i]&&((lm[i].visibility??1)>.55))}
+function detSetFeedback(msg,kind='warn'){if(msg===detLastFeedback)return;detLastFeedback=msg;let el=$('detFeedback');el.textContent=msg;el.className='detectorStatus '+kind}
+function detSetState(msg){$('detPoseState').textContent=msg}
+function detExerciseChanged(){let cfg=DET_CFG[$('detExercise').value];$('detInstructions').textContent=cfg.hint;detCount=0;detPhase='up';detLastRep=0;detElapsed=0;detPlankStarted=0;$('detCount').textContent='0';$('detRepBadge').textContent='0 REP.';$('detTimer').textContent='00:00';$('detAngle').textContent='--°';detSetFeedback('Ajuste o enquadramento antes de começar.','warn')}
+$('detExercise').onchange=detExerciseChanged;
+$('detSensitivity').oninput=()=>{detSensitivity=Number($('detSensitivity').value);$('detSensitivityValue').textContent=['Mais sensível','Padrão','Mais rigoroso'][detSensitivity-1]};
+function detDraw(lm){let c=$('detCanvas'),v=$('detVideo'),r=v.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);if(c.width!==Math.round(r.width*dpr)||c.height!==Math.round(r.height*dpr)){c.width=Math.round(r.width*dpr);c.height=Math.round(r.height*dpr)}let ctx=c.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,r.width,r.height);let vw=v.videoWidth||1,vh=v.videoHeight||1,scale=Math.min(r.width/vw,r.height/vh),ox=(r.width-vw*scale)/2,oy=(r.height-vh*scale)/2;const pt=p=>({x:ox+p.x*vw*scale,y:oy+p.y*vh*scale});ctx.lineWidth=3;ctx.lineCap='round';for(let [a,b] of DET_CONNECTIONS){let A=lm[a],B=lm[b];if((A.visibility??1)<.5||(B.visibility??1)<.5)continue;let p=pt(A),q=pt(B);ctx.strokeStyle='#9b6ce8';ctx.shadowColor='#9b6ce8';ctx.shadowBlur=7;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke()}ctx.shadowBlur=0;lm.forEach((p,i)=>{if((p.visibility??1)<.55)return;let q=pt(p);ctx.beginPath();ctx.arc(q.x,q.y,[11,12,23,24,25,26,27,28].includes(i)?5:3,0,Math.PI*2);ctx.fillStyle='#78d653';ctx.fill();ctx.strokeStyle='#071006';ctx.lineWidth=1.5;ctx.stroke()})}
+function detProcess(lm,now){let ex=$('detExercise').value,cfg=DET_CFG[ex];let ids=ex==='pushup'?[[11,13,15],[12,14,16]]:ex==='situp'?[[11,23,25],[12,24,26]]:ex==='plank'?[[11,23,27],[12,24,28]]:[[23,25,27],[24,26,28]];let side=ids.sort((x,y)=>y.reduce((n,i)=>n+(lm[i].visibility??1),0)-x.reduce((n,i)=>n+(lm[i].visibility??1),0))[0];if(!detVisible(lm,side)){detSetState('CORPO PARCIAL');detSetFeedback('Não consigo localizar as articulações necessárias. Afaste um pouco o celular e deixe a região do exercício visível.','warn');detGoodSince=0;return}
+ let [a,b,c]=side,angle=detAngle(lm[a],lm[b],lm[c]);if(angle===null)return;detLastAngle=angle;$('detAngle').textContent=Math.round(angle)+'°';detSetState('CORPO DETECTADO');
+ if(ex==='plank'){let aligned=angle>cfg.down&&angle<=200;if(aligned){if(!detPlankStarted)detPlankStarted=now;detElapsed=Math.floor((now-detPlankStarted)/1000);detSetFeedback('Boa posição. Mantenha o alinhamento e respire normalmente.','good')}else{detPlankStarted=0;detSetFeedback(angle<=cfg.down?'Ajuste o alinhamento do tronco.':'Confira se o corpo está inteiro no enquadramento.','warn')}$('detTimer').textContent=fmtTime(detElapsed).slice(3);return}
+ let strict=detSensitivity===3?8:detSensitivity===1?-8:0,low=cfg.down+strict,high=cfg.up-strict;if(angle<low){if(detPhase==='up'){detPhase='down';detSetFeedback('Boa amplitude. Agora retorne com controle.','good')}}else if(angle>high){if(detPhase==='down'&&now-detLastRep>650){detCount++;detLastRep=now;$('detCount').textContent=detCount;$('detRepBadge').textContent=detCount+' REP.';detPhase='up';detSetFeedback('Repetição registrada. Movimento controlado.','good')}else if(detPhase==='up'){detSetFeedback('Posição inicial detectada. Inicie a repetição.','good')}}else{detSetFeedback('Movimento detectado. Complete a amplitude com controle.','warn')}
+}
+async function detLoadModel(){if(poseLandmarker)return poseLandmarker;$('detModelState').textContent='CARREGANDO MODELO';const vision=await import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/+esm');const files=await vision.FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm');let options={baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task'},runningMode:'VIDEO',numPoses:1,minPoseDetectionConfidence:.55,minPosePresenceConfidence:.55,minTrackingConfidence:.55};try{poseLandmarker=await vision.PoseLandmarker.createFromOptions(files,{...options,baseOptions:{...options.baseOptions,delegate:'GPU'}})}catch(gpuError){console.warn('GPU indisponível; usando CPU',gpuError);poseLandmarker=await vision.PoseLandmarker.createFromOptions(files,options)}$('detModelState').textContent='MODELO PRONTO';return poseLandmarker}
+async function detStart(){if(detRunning)return;try{if(!navigator.mediaDevices?.getUserMedia)throw Error('Câmera indisponível. Abra o SHARRK em HTTPS e permita o acesso à câmera.');$('detStart').disabled=true;await detLoadModel();detStream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:detFacing,width:{ideal:1280},height:{ideal:720},frameRate:{ideal:30,max:30}}});$('detVideo').srcObject=detStream;$('detVideo').style.transform=detFacing==='user'?'scaleX(-1)':'none';$('detCanvas').style.transform=detFacing==='user'?'scaleX(-1)':'none';await $('detVideo').play();detRunning=true;detStartAt=performance.now();detLastVideoTime=-1;$('detStop').disabled=false;$('detFlip').disabled=true;$('detModelState').textContent='DETECTOR ATIVO';detSetFeedback('Câmera ativa. Aguarde o esqueleto localizar seu corpo.','warn');detLoop()}catch(e){console.error(e);detSetFeedback(e.message||'Não foi possível iniciar a câmera ou carregar o modelo. Verifique a internet e a permissão.','bad');$('detModelState').textContent='ERRO AO INICIAR';$('detStart').disabled=false}}
+function detLoop(){if(!detRunning)return;let v=$('detVideo');if(v.readyState>=2&&v.currentTime!==detLastVideoTime){detLastVideoTime=v.currentTime;try{let result=poseLandmarker.detectForVideo(v,performance.now());if(result.landmarks?.length){let lm=result.landmarks[0];detDraw(lm);detProcess(lm,performance.now());}else{let c=$('detCanvas').getContext('2d');c.clearRect(0,0,$('detCanvas').width,$('detCanvas').height);detSetState('PROCURANDO CORPO');detSetFeedback('Entre no enquadramento. Preciso identificar seu corpo antes de contar.','warn');detPlankStarted=0}}catch(e){console.warn(e)}detFrameTimes.push(performance.now());detFrameTimes=detFrameTimes.filter(t=>t>performance.now()-1000);$('detFps').textContent=detFrameTimes.length+' FPS'}detRaf=requestAnimationFrame(detLoop)}
+function detStop(){detRunning=false;cancelAnimationFrame(detRaf);if(detStream)detStream.getTracks().forEach(t=>t.stop());detStream=null;$('detVideo').srcObject=null;let c=$('detCanvas').getContext('2d');c.clearRect(0,0,$('detCanvas').width,$('detCanvas').height);$('detStop').disabled=true;$('detStart').disabled=false;$('detFlip').disabled=false;$('detModelState').textContent=poseLandmarker?'MODELO PRONTO':'MODELO NÃO INICIADO';detSetState('CÂMERA DESLIGADA');detSetFeedback('Câmera desligada. Sua contagem continua disponível até zerar ou salvar.','warn')}
+$('detStart').onclick=detStart;$('detStop').onclick=detStop;$('detReset').onclick=()=>{detCount=0;detElapsed=0;detPlankStarted=0;detPhase='up';detLastRep=0;$('detCount').textContent='0';$('detRepBadge').textContent='0 REP.';$('detTimer').textContent='00:00';detSetFeedback('Contagem zerada.','warn')};
+$('detFlip').onclick=async()=>{let was=detRunning;if(was)detStop();detFacing=detFacing==='user'?'environment':'user';if(was)await detStart()};
+$('detSave').onclick=()=>{if(!detCount&&!detElapsed){detSetFeedback('Ainda não há repetições ou tempo válido para salvar.','warn');return}let item={id:Date.now(),name:DET_CFG[$('detExercise').value].label,count:detCount,seconds:detElapsed,date:dateKey()};data.detector.push(item);save();$('detLastSession').textContent=item.name+' · '+item.count+' repetições · '+fmtTime(item.seconds);detSetFeedback('Sessão registrada no histórico.','good');renderExtra()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&detRunning)detSetFeedback('A aba ficou em segundo plano. Volte para manter a análise da câmera.','warn')});
+
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+renderHome();
+</script>
+</body></html>
